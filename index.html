@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InfluenceOrbit — Where Brands Meet Stars</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/stars.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/solar.css" />
+  <link rel="stylesheet" href="css/profile.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- STAR FIELD BACKGROUND (persists across all pages) -->
+  <div id="starfield" aria-hidden="true"></div>
+  <canvas id="nebula-canvas" aria-hidden="true"></canvas>
+
+  <!-- PAGE ROUTER — only one section is visible at a time -->
+  <main id="app">
+
+    <!-- ═══════════════════════════════════════════
+         PAGE 1 · LANDING
+    ══════════════════════════════════════════════ -->
+    <section id="page-landing" class="page active">
+      <header class="landing-header">
+        <div class="logo">
+          <span class="logo-icon">🪐</span>
+          <span class="logo-text">InfluenceOrbit</span>
+        </div>
+      </header>
+
+      <div class="landing-scene">
+        <!-- Animated sun -->
+        <div class="sun-hero" aria-hidden="true">
+          <div class="sun-core"></div>
+          <div class="sun-ring sun-ring--1"></div>
+          <div class="sun-ring sun-ring--2"></div>
+          <div class="sun-ring sun-ring--3"></div>
+          <div class="sun-flare sun-flare--1"></div>
+          <div class="sun-flare sun-flare--2"></div>
+        </div>
+
+        <!-- Orbiting option planets -->
+        <div class="option-orbit option-orbit--brands">
+          <div class="orbit-path" aria-hidden="true"></div>
+          <button class="planet-btn planet-btn--brands" onclick="App.showUserTypeModal('brand')" aria-label="Brands and Collaborations">
+            <div class="planet-surface"></div>
+            <div class="planet-crater crater--1"></div>
+            <div class="planet-crater crater--2"></div>
+            <span class="planet-label">Brands &amp;<br>Collabs</span>
+            <div class="planet-glow"></div>
+          </button>
+        </div>
+
+        <div class="option-orbit option-orbit--influencers">
+          <div class="orbit-path" aria-hidden="true"></div>
+          <button class="planet-btn planet-btn--influencers" onclick="App.showUserTypeModal('influencer')" aria-label="Influencers">
+            <div class="planet-surface"></div>
+            <div class="planet-ring"></div>
+            <span class="planet-label">Influencers</span>
+            <div class="planet-glow"></div>
+          </button>
+        </div>
+
+        <!-- Asteroids decoration -->
+        <div class="asteroid asteroid--1" aria-hidden="true"></div>
+        <div class="asteroid asteroid--2" aria-hidden="true"></div>
+        <div class="asteroid asteroid--3" aria-hidden="true"></div>
+      </div>
+
+      <div class="landing-tagline">
+        <h1 class="tagline-headline">Your Universe of Influence</h1>
+        <p class="tagline-sub">Connect brands with the perfect stars in their galaxy</p>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         PAGE 2 · AUTH MODAL (Sign In / Register)
+    ══════════════════════════════════════════════ -->
+    <section id="page-auth" class="page">
+      <div class="auth-backdrop">
+        <div class="auth-card" role="dialog" aria-modal="true" aria-label="Account access">
+          <button class="auth-close" onclick="App.navigate('landing')" aria-label="Back to home">✕</button>
+
+          <div class="auth-card-header">
+            <div class="auth-planet" id="auth-planet-icon" aria-hidden="true"></div>
+            <h2 class="auth-title" id="auth-title">Join the Orbit</h2>
+            <p class="auth-subtitle" id="auth-subtitle">Sign in or create your account</p>
+          </div>
+
+          <!-- Toggle tabs -->
+          <div class="auth-tabs" role="tablist">
+            <button class="auth-tab active" id="tab-signin" role="tab" aria-selected="true"
+              onclick="Auth.switchTab('signin')">Sign In</button>
+            <button class="auth-tab" id="tab-register" role="tab" aria-selected="false"
+              onclick="Auth.switchTab('register')">Register</button>
+          </div>
+
+          <!-- SIGN IN FORM -->
+          <div id="form-signin" class="auth-form active">
+            <div class="field-group">
+              <label class="field-label" for="signin-email">Email</label>
+              <input class="field-input" id="signin-email" type="email" placeholder="your@email.com" autocomplete="email" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="signin-password">Password</label>
+              <input class="field-input" id="signin-password" type="password" placeholder="••••••••" autocomplete="current-password" />
+            </div>
+            <button class="btn-primary btn-full" onclick="Auth.signIn()">
+              <span>Launch In</span>
+              <span class="btn-icon">🚀</span>
+            </button>
+            <p class="auth-switch">No account yet? <button class="link-btn" onclick="Auth.switchTab('register')">Register here</button></p>
+          </div>
+
+          <!-- REGISTER FORM -->
+          <div id="form-register" class="auth-form">
+            <div class="field-group">
+              <label class="field-label" for="reg-name">Full Name</label>
+              <input class="field-input" id="reg-name" type="text" placeholder="Your Name" autocomplete="name" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="reg-email">Email</label>
+              <input class="field-input" id="reg-email" type="email" placeholder="your@email.com" autocomplete="email" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="reg-password">Password</label>
+              <input class="field-input" id="reg-password" type="password" placeholder="Min 8 characters" autocomplete="new-password" />
+            </div>
+            <div class="field-group" id="brand-fields" style="display:none;">
+              <label class="field-label" for="reg-company">Company / Brand Name</label>
+              <input class="field-input" id="reg-company" type="text" placeholder="Your Brand" />
+            </div>
+            <div class="field-group" id="influencer-fields" style="display:none;">
+              <label class="field-label" for="reg-handle">Social Handle</label>
+              <input class="field-input" id="reg-handle" type="text" placeholder="@yourhandle" />
+            </div>
+            <button class="btn-primary btn-full" onclick="Auth.register()">
+              <span>Enter Orbit</span>
+              <span class="btn-icon">🌟</span>
+            </button>
+            <p class="auth-switch">Have an account? <button class="link-btn" onclick="Auth.switchTab('signin')">Sign in</button></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         PAGE 3 · HOME (after sign-in)
+    ══════════════════════════════════════════════ -->
+    <section id="page-home" class="page">
+
+      <!-- TOP NAVBAR -->
+      <nav class="top-nav" role="navigation" aria-label="Main navigation">
+        <div class="nav-logo">
+          <span class="logo-icon">🪐</span>
+          <span class="logo-text">InfluenceOrbit</span>
+        </div>
+
+        <!-- Brand Navbar -->
+        <ul class="nav-links" id="nav-brand" role="list" style="display:none;">
+          <li><button class="nav-link active" onclick="Home.switchTab('ai-tool', 'brand')" data-tab="ai-tool">🤖 AI Match</button></li>
+          <li><button class="nav-link" onclick="Home.switchTab('payments', 'brand')" data-tab="payments">💳 Payments</button></li>
+          <li><button class="nav-link" onclick="Home.switchTab('about', 'brand')" data-tab="about">ℹ️ About</button></li>
+          <li><button class="nav-link" onclick="Home.switchTab('faq', 'brand')" data-tab="faq">❓ FAQs</button></li>
+        </ul>
+
+        <!-- Influencer Navbar -->
+        <ul class="nav-links" id="nav-influencer" role="list" style="display:none;">
+          <li><button class="nav-link active" onclick="Home.switchTab('calculator', 'influencer')" data-tab="calculator">📊 Calculator</button></li>
+          <li><button class="nav-link" onclick="Home.switchTab('explore-brands', 'influencer')" data-tab="explore-brands">🏢 Brands</button></li>
+          <li><button class="nav-link" onclick="Home.switchTab('about', 'influencer')" data-tab="about">ℹ️ About</button></li>
+          <li><button class="nav-link" onclick="Home.switchTab('faq', 'influencer')" data-tab="faq">❓ FAQs</button></li>
+        </ul>
+
+        <div class="nav-right">
+          <button class="profile-avatar-btn" onclick="App.navigate('profile')" aria-label="Open profile">
+            <div class="avatar-circle" id="nav-avatar">?</div>
+          </button>
+        </div>
+      </nav>
+
+      <!-- TAB CONTENT AREA -->
+      <div class="home-content" id="home-content">
+
+        <!-- ── BRAND: AI Tool ── -->
+        <div class="tab-panel active" id="tab-ai-tool">
+          <div class="panel-hero">
+            <h2 class="panel-title">AI Influencer Matcher</h2>
+            <p class="panel-desc">Set your mission parameters. Our AI will identify the perfect stars for your campaign galaxy.</p>
+          </div>
+
+          <div class="ai-form-grid">
+            <div class="field-group">
+              <label class="field-label">Campaign Category</label>
+              <select class="field-input" id="ai-category">
+                <option value="">Select category…</option>
+                <option>Fashion &amp; Beauty</option>
+                <option>Food &amp; Beverage</option>
+                <option>Technology</option>
+                <option>Fitness &amp; Wellness</option>
+                <option>Travel</option>
+                <option>Gaming</option>
+                <option>Finance</option>
+                <option>Lifestyle</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Budget Range (₹)</label>
+              <select class="field-input" id="ai-budget">
+                <option value="">Select budget…</option>
+                <option>Under ₹50,000</option>
+                <option>₹50K – ₹2L</option>
+                <option>₹2L – ₹10L</option>
+                <option>₹10L – ₹50L</option>
+                <option>₹50L+</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Target Audience Age</label>
+              <select class="field-input" id="ai-age">
+                <option value="">Select age group…</option>
+                <option>13–17</option>
+                <option>18–24</option>
+                <option>25–34</option>
+                <option>35–44</option>
+                <option>45+</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Platform</label>
+              <select class="field-input" id="ai-platform">
+                <option value="">Select platform…</option>
+                <option>Instagram</option>
+                <option>YouTube</option>
+                <option>Twitter / X</option>
+                <option>LinkedIn</option>
+                <option>Snapchat</option>
+              </select>
+            </div>
+            <div class="field-group field-group--full">
+              <label class="field-label">Campaign Description</label>
+              <textarea class="field-input field-textarea" id="ai-description" placeholder="Describe your brand, product, and what you want to achieve…" rows="3"></textarea>
+            </div>
+          </div>
+          <button class="btn-primary btn-launch" onclick="Solar.launchBrandSearch()">
+            <span>🚀 Find My Stars</span>
+          </button>
+        </div>
+
+        <!-- ── BRAND: Payments ── -->
+        <div class="tab-panel" id="tab-payments">
+          <div class="panel-hero">
+            <h2 class="panel-title">Payment History</h2>
+            <p class="panel-desc">Track all campaign transactions across your orbit.</p>
+          </div>
+          <div class="payments-table-wrap">
+            <table class="data-table" id="payments-table">
+              <thead>
+                <tr>
+                  <th>Influencer</th>
+                  <th>Campaign</th>
+                  <th>Amount</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="payments-tbody">
+                <!-- populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ── INFLUENCER: Calculator ── -->
+        <div class="tab-panel" id="tab-calculator">
+          <div class="panel-hero">
+            <h2 class="panel-title">Earnings Calculator</h2>
+            <p class="panel-desc">Estimate what your orbit is worth in the collaboration universe.</p>
+          </div>
+          <div class="calc-grid">
+            <div class="field-group">
+              <label class="field-label">Platform</label>
+              <select class="field-input" id="calc-platform" onchange="Calculator.update()">
+                <option>Instagram</option>
+                <option>YouTube</option>
+                <option>Twitter / X</option>
+                <option>LinkedIn</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Followers</label>
+              <input class="field-input" type="number" id="calc-followers" placeholder="50000" oninput="Calculator.update()" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Avg. Engagement Rate (%)</label>
+              <input class="field-input" type="number" id="calc-engagement" placeholder="3.5" step="0.1" oninput="Calculator.update()" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">Content Type</label>
+              <select class="field-input" id="calc-content" onchange="Calculator.update()">
+                <option>Story Mention</option>
+                <option>Feed Post</option>
+                <option>Reel / Short</option>
+                <option>Dedicated Video</option>
+              </select>
+            </div>
+          </div>
+          <div class="calc-result-card" id="calc-result">
+            <div class="calc-result-label">Estimated Rate Per Post</div>
+            <div class="calc-result-amount" id="calc-amount">₹ —</div>
+            <div class="calc-result-range" id="calc-range">Enter your details above</div>
+          </div>
+        </div>
+
+        <!-- ── INFLUENCER: Explore Brands ── -->
+        <div class="tab-panel" id="tab-explore-brands">
+          <div class="panel-hero">
+            <h2 class="panel-title">Explore Brands</h2>
+            <p class="panel-desc">Set your parameters and discover brands ready to orbit your world.</p>
+          </div>
+          <div class="ai-form-grid">
+            <div class="field-group">
+              <label class="field-label">Your Niche</label>
+              <select class="field-input" id="inf-niche">
+                <option value="">Select niche…</option>
+                <option>Fashion &amp; Beauty</option>
+                <option>Food &amp; Beverage</option>
+                <option>Technology</option>
+                <option>Fitness &amp; Wellness</option>
+                <option>Travel</option>
+                <option>Gaming</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Expected Fee Range</label>
+              <select class="field-input" id="inf-fee">
+                <option value="">Select range…</option>
+                <option>Under ₹10,000</option>
+                <option>₹10K – ₹50K</option>
+                <option>₹50K – ₹2L</option>
+                <option>₹2L+</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn-primary btn-launch" onclick="Solar.launchInfluencerSearch()">
+            <span>🌟 Show My Brands</span>
+          </button>
+        </div>
+
+        <!-- ── SHARED: About ── -->
+        <div class="tab-panel" id="tab-about">
+          <div class="panel-hero">
+            <h2 class="panel-title">About InfluenceOrbit</h2>
+          </div>
+          <div class="about-content">
+            <div class="about-block">
+              <div class="about-icon">🪐</div>
+              <h3>Our Mission</h3>
+              <p>InfluenceOrbit connects brands with the perfect influencer stars using AI-powered matching, creating campaigns that resonate like gravitational pulls across the digital cosmos.</p>
+            </div>
+            <div class="about-block">
+              <div class="about-icon">🚀</div>
+              <h3>How It Works</h3>
+              <p>Brands set their campaign parameters. Our AI maps the influencer universe and surfaces the stars whose orbit aligns perfectly with your mission goals, audience, and budget.</p>
+            </div>
+            <div class="about-block">
+              <div class="about-icon">⭐</div>
+              <h3>For Influencers</h3>
+              <p>Influencers can explore brand partnerships that match their niche, calculate their worth, and accept offers that fuel their creative trajectory.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SHARED: FAQ ── -->
+        <div class="tab-panel" id="tab-faq">
+          <div class="panel-hero">
+            <h2 class="panel-title">FAQs</h2>
+          </div>
+          <div class="faq-list" id="faq-list">
+            <!-- populated by JS -->
+          </div>
+        </div>
+
+      </div><!-- /home-content -->
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         PAGE 4 · SOLAR SYSTEM (Search Results)
+    ══════════════════════════════════════════════ -->
+    <section id="page-solar" class="page">
+      <button class="back-btn" onclick="App.navigate('home')" aria-label="Back">← Back to Mission</button>
+
+      <div class="solar-ui">
+        <div class="solar-title-bar">
+          <h2 class="solar-title" id="solar-title">Your Influence Galaxy</h2>
+          <p class="solar-subtitle" id="solar-subtitle">Click on a planet to explore</p>
+        </div>
+
+        <div class="solar-scene" id="solar-scene" role="region" aria-label="Solar system of results">
+          <div class="solar-sun" id="solar-sun" aria-hidden="true">
+            <div class="sun-core"></div>
+            <div class="sun-ring sun-ring--1"></div>
+          </div>
+          <!-- Orbit rings and planet nodes injected by JS -->
+        </div>
+      </div>
+
+      <!-- Planet Info Panel (slides in) -->
+      <aside class="planet-info-panel" id="planet-info-panel" aria-hidden="true" role="complementary">
+        <button class="panel-close" onclick="Solar.closePanel()" aria-label="Close info">✕</button>
+        <div class="panel-avatar" id="panel-avatar" aria-hidden="true"></div>
+        <h3 class="panel-name" id="panel-name"></h3>
+        <div class="panel-handle" id="panel-handle"></div>
+        <div class="panel-stats" id="panel-stats"></div>
+        <div class="panel-offer">
+          <label class="field-label">Offer Amount (₹)</label>
+          <input class="field-input" type="number" id="panel-offer-input" placeholder="Enter amount" />
+          <button class="btn-primary btn-full" onclick="Solar.sendOffer()" style="margin-top:12px">Send Offer 🚀</button>
+        </div>
+        <div class="panel-tags" id="panel-tags"></div>
+      </aside>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         PAGE 5 · PROFILE
+    ══════════════════════════════════════════════ -->
+    <section id="page-profile" class="page">
+      <button class="back-btn" onclick="App.navigate('home')" aria-label="Back">← Back</button>
+
+      <div class="profile-wrap">
+        <div class="profile-header-card">
+          <div class="profile-avatar-large" id="profile-avatar-large"></div>
+          <div class="profile-header-info">
+            <h2 class="profile-name" id="profile-name">—</h2>
+            <div class="profile-role-badge" id="profile-role-badge">—</div>
+            <div class="profile-handle" id="profile-handle">—</div>
+          </div>
+        </div>
+
+        <!-- Brand Dashboard -->
+        <div id="brand-dashboard" style="display:none;">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon">📊</div>
+              <div class="stat-value" id="bd-campaigns">0</div>
+              <div class="stat-label">Campaigns Run</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">💳</div>
+              <div class="stat-value" id="bd-spent">₹0</div>
+              <div class="stat-label">Total Spent</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">🤝</div>
+              <div class="stat-value" id="bd-collabs">0</div>
+              <div class="stat-label">Collaborations</div>
+            </div>
+          </div>
+          <h3 class="section-heading">Past Influencer Collaborations</h3>
+          <div class="collab-list" id="bd-collab-list"></div>
+        </div>
+
+        <!-- Influencer Dashboard -->
+        <div id="influencer-dashboard" style="display:none;">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon">👥</div>
+              <div class="stat-value" id="id-followers">—</div>
+              <div class="stat-label">Followers</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">📈</div>
+              <div class="stat-value" id="id-engagement">—</div>
+              <div class="stat-label">Engagement</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">💰</div>
+              <div class="stat-value" id="id-earned">₹0</div>
+              <div class="stat-label">Total Earned</div>
+            </div>
+          </div>
+          <h3 class="section-heading">Active &amp; Past Projects</h3>
+          <div class="collab-list" id="id-project-list"></div>
+        </div>
+
+        <button class="btn-outline btn-full" style="margin-top:32px" onclick="Auth.signOut()">
+          Sign Out 🌑
+        </button>
+      </div>
+    </section>
+
+  </main><!-- /app -->
+
+  <!-- Toast notifications -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/starfield.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/solar.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/calculator.js"></script>
+</body>
+</html>
